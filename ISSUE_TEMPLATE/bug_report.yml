@@ -1,0 +1,103 @@
+name: Bug report
+description: Something is not working as expected
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for taking the time to report a bug.
+              **Never paste secrets.** Remove API keys, tokens, webhook URLs, and your encryption key from logs and screenshots.
+              Found a security problem? Do not use this form. See our [security policy](https://github.com/Onobhala/.github/blob/main/SECURITY.md).
+
+    - type: dropdown
+      id: component
+      attributes:
+          label: Which part is affected?
+          options:
+              - Server (app)
+              - Web UI (web)
+              - Desktop app
+              - An integration
+              - Docs
+              - Not sure
+      validations:
+          required: true
+
+    - type: input
+      id: integration
+      attributes:
+          label: Integration name
+          description: Only if the bug involves a specific integration.
+          placeholder: e.g. Paystack, Sentry
+
+    - type: input
+      id: version
+      attributes:
+          label: Version or commit
+          description: The release number, Docker image tag, or commit hash.
+          placeholder: e.g. v0.1.0 or a1b2c3d
+      validations:
+          required: true
+
+    - type: dropdown
+      id: deployment
+      attributes:
+          label: How are you running it?
+          options:
+              - Docker Compose
+              - Binary
+              - Built from source
+              - Desktop app
+              - Other
+      validations:
+          required: true
+
+    - type: input
+      id: os
+      attributes:
+          label: Operating system and browser
+          placeholder: e.g. Ubuntu 24.04, Chrome 130 on Android 14
+
+    - type: textarea
+      id: what-happened
+      attributes:
+          label: What happened?
+          description: Describe the bug and what you saw.
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: What did you expect to happen?
+      validations:
+          required: true
+
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Go to ...
+              2. Click ...
+              3. See error
+      validations:
+          required: true
+
+    - type: textarea
+      id: logs
+      attributes:
+          label: Relevant logs
+          description: Paste logs or error output. This is formatted as code automatically.
+          render: shell
+
+    - type: checkboxes
+      id: confirmations
+      attributes:
+          label: Before submitting
+          options:
+              - label: I searched existing issues and this has not been reported
+                required: true
+              - label: I removed all secrets, API keys, and tokens from this report
+                required: true

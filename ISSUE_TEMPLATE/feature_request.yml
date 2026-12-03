@@ -1,0 +1,81 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for the idea. Onobhala has a deliberately small scope (read-only, privacy first), so the problem you are trying to solve matters more than the solution.
+              Want to propose a new integration? Use the **New integration** form instead.
+
+    - type: dropdown
+      id: component
+      attributes:
+          label: Which part would this change?
+          options:
+              - Server (app)
+              - Web UI (web)
+              - Desktop app
+              - Plugin SDK
+              - Docs
+              - Not sure
+      validations:
+          required: true
+
+    - type: textarea
+      id: problem
+      attributes:
+          label: What problem are you trying to solve?
+          description: Describe the situation, not the solution. What are you trying to do, and what gets in the way?
+          placeholder: e.g. I check five dashboards every morning to see if payments failed overnight.
+      validations:
+          required: true
+
+    - type: textarea
+      id: proposal
+      attributes:
+          label: What would you like to see?
+          description: Describe the behavior you have in mind.
+      validations:
+          required: true
+
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives and workarounds
+          description: What do you do today, or what else have you considered?
+
+    - type: dropdown
+      id: role
+      attributes:
+          label: Which best describes you?
+          options:
+              - Solo founder
+              - Indie hacker with multiple projects
+              - Member of a small team
+              - Developer or contributor
+              - Other
+      validations:
+          required: true
+
+    - type: dropdown
+      id: contribute
+      attributes:
+          label: Would you be willing to help build it?
+          options:
+              - "Yes"
+              - Maybe, with guidance
+              - "No"
+      validations:
+          required: true
+
+    - type: checkboxes
+      id: confirmations
+      attributes:
+          label: Before submitting
+          options:
+              - label: I searched existing issues and discussions and this has not been requested
+                required: true
+              - label: This does not require Onobhala to take write actions in connected tools
+                required: false

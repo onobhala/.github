@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Ask a question
+      url: https://github.com/Onobhala/app/discussions/categories/q-a
+      about: For setup, self-hosting, and usage questions. Please do not open an issue for these.
+    - name: Report a security vulnerability
+      url: https://github.com/Onobhala/app/security/advisories/new
+      about: Report security problems privately. Do not open a public issue.
+    - name: Share feedback as a founder
+      url: https://github.com/Onobhala/app/discussions/categories/ideas
+      about: Tell us how you track your business today, even if you do not use Onobhala yet.

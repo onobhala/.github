@@ -1,0 +1,130 @@
+name: New integration
+description: Propose an integration with a service you use
+title: "[Integration]: "
+labels: ["integration", "needs-triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for proposing an integration. Please fill this in **before** writing code so we can agree on the approach.
+              Integrations are read-only in v1. They fetch data and never take actions in the connected service.
+              Ready to build it? Start from the [integration template](https://github.com/Onobhala/integration-template).
+
+    - type: input
+      id: provider
+      attributes:
+          label: Provider name
+          placeholder: e.g. Flutterwave
+      validations:
+          required: true
+
+    - type: input
+      id: website
+      attributes:
+          label: Provider website
+          placeholder: https://
+      validations:
+          required: true
+
+    - type: input
+      id: api-docs
+      attributes:
+          label: API documentation URL
+          placeholder: https://
+      validations:
+          required: true
+
+    - type: dropdown
+      id: category
+      attributes:
+          label: Category
+          options:
+              - Payments
+              - Analytics
+              - Error tracking
+              - Uptime monitoring
+              - App store
+              - Support or helpdesk
+              - Code or deployment
+              - Email or calendar
+              - Other
+      validations:
+          required: true
+
+    - type: dropdown
+      id: auth
+      attributes:
+          label: Authentication type
+          options:
+              - API key or token
+              - OAuth 2.0
+              - Basic auth
+              - Other
+              - Not sure
+      validations:
+          required: true
+
+    - type: dropdown
+      id: read-only
+      attributes:
+          label: Is a read-only key or scope available?
+          description: Read-only access is a core requirement. If the provider does not offer it, say so here.
+          options:
+              - "Yes, read-only keys or scopes exist"
+              - "No, keys always have write access"
+              - Not sure
+      validations:
+          required: true
+
+    - type: textarea
+      id: permissions
+      attributes:
+          label: Minimum permissions needed
+          description: The scopes, key types, or roles required to read the data below.
+
+    - type: textarea
+      id: data
+      attributes:
+          label: What data should it show?
+          description: The metrics, events, and alerts a founder would care about.
+          placeholder: |
+              - Yesterday's revenue and transaction count
+              - Failed payment count
+              - Alert when failures spike
+      validations:
+          required: true
+
+    - type: textarea
+      id: limits
+      attributes:
+          label: API limits and quirks
+          description: Rate limits, pagination, sandbox availability, webhooks, or anything unusual.
+
+    - type: textarea
+      id: demand
+      attributes:
+          label: Who needs this and why?
+          description: How do you use this service today, and how many founders you know use it?
+      validations:
+          required: true
+
+    - type: dropdown
+      id: contribute
+      attributes:
+          label: Would you like to build it?
+          options:
+              - "Yes, I will build it"
+              - Maybe, with guidance
+              - "No, I am requesting it"
+      validations:
+          required: true
+
+    - type: checkboxes
+      id: confirmations
+      attributes:
+          label: Before submitting
+          options:
+              - label: I searched existing issues and this integration has not been proposed
+                required: true
+              - label: I will not share real API keys or credentials in this issue
+                required: true
